@@ -1,0 +1,8 @@
+strike,maturity,type,market_price,weight
+90,0.5,call,12.97320,1
+100,0.5,call,6.20235,1
+110,0.5,call,2.04259,1
+90,1.0,call,15.43860,1
+100,1.0,call,9.05951,1
+110,1.0,call,4.49320,1
+
