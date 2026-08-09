@@ -9,8 +9,8 @@ market-risk analytics. The project is designed as an auditable quantitative
 finance portfolio: every model has a clear interface, deterministic examples,
 numerical validation and cross-platform continuous integration.
 
-Version 3 adds a usable terminal calculator, parallel simulation, explicit
-convergence experiments and documented model limitations.
+Version 4 adds semi-analytic Heston pricing, independent Monte Carlo validation,
+CSV option-chain ingestion, bounded model calibration and residual reporting.
 
 ## Implemented models
 
@@ -22,6 +22,9 @@ convergence experiments and documented model limitations.
 | Recombining trinomial tree | European and American exercise with three-state transitions |
 | Monte Carlo | Serial and multithreaded GBM, antithetic variates, standard error and 95% confidence interval |
 | Heston simulation | Correlated spot/variance paths with full-truncation Euler discretisation |
+| Semi-analytic Heston | Characteristic-function pricing using numerical Fourier integration |
+| Heston calibration | Bounded deterministic calibration, weighted RMSE and quote-level residuals |
+| Option-chain data | Validated CSV ingestion for calls, puts, prices and quote weights |
 | Implied volatility | Robust bisection subject to no-arbitrage price bounds |
 | Fixed income | Zero curves, coupon bonds, YTM, duration and convexity |
 | Portfolio risk | Historical P&L, value at risk and expected shortfall |
@@ -35,6 +38,7 @@ examples/               Executable pricing demonstration
 apps/                   Interactive terminal pricing calculator
 benchmarks/             Runtime and numerical-convergence experiments
 docs/                   Validation evidence, assumptions and limitations
+data/                   Explicitly labelled synthetic calibration chain
 tests/                  Numerical and financial invariants
 .github/workflows/      Linux, macOS and Windows CI
 ```
@@ -69,6 +73,15 @@ Generate convergence and runtime evidence:
 ```bash
 ./build/pricing_benchmark
 ```
+
+Calibrate Heston to a CSV option chain and write residuals:
+
+```bash
+./build/heston_calibrate data/sample_option_chain.csv 100 0.05 0.02
+```
+
+See [the Heston calibration workflow](docs/HESTON_CALIBRATION.md) for the input
+schema, optimisation method, validation evidence and limitations.
 
 On a multi-configuration Windows build:
 
@@ -121,9 +134,8 @@ pricing, yield recovery, curve interpolation and portfolio-risk invariants.
 ## Roadmap
 
 - Finite-difference PDE engine
-- Heston semi-analytic pricing and calibration
 - Bootstrapped curves, floating-rate instruments and interest-rate swaps
-- Sensitivity benchmarking and parallel Monte Carlo
+- Global/multi-start calibration and licensed market-data experiments
 - Python bindings for comparison with the native C++ engine
 
 ## Validation
