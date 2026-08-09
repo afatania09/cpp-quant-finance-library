@@ -16,6 +16,9 @@ finance project.
 | GBM Monte Carlo | Analytic value within sampled uncertainty | Black–Scholes lies inside 95% CI |
 | Implied volatility | Recover known input volatility | Error below `1e-7` |
 | Heston Monte Carlo | Seeded reproducibility and finite output | Exact repeat and positive price/SE |
+| Semi-analytic Heston | Put-call parity and independent simulation | Parity below `1e-9`; MC within tolerance |
+| Heston calibration | Synthetic surface generated from known model | Weighted price RMSE below `0.12` |
+| Option-chain CSV | Schema, types and weights | Parsed quote count, call/put types and weight |
 | Coupon bond | Coupon equals yield | Price equals par |
 | YTM solver | Recover yield from generated market price | Error below `1e-9` |
 | Zero curve | Linear interpolation | Midpoint rate reference |
@@ -51,9 +54,11 @@ changing the thread count changes the random sample and therefore the estimate.
 
 Variance uses full-truncation Euler discretisation. This prevents negative
 variance entering square roots, but finite time steps still create
-discretisation bias. The current engine has no calibration routine and should
-not be represented as a production Heston implementation until it is compared
-with a semi-analytic reference over a parameter grid.
+discretisation bias. The simulation is now compared with an independently implemented semi-analytic
+characteristic-function price. Finite time steps still create discretisation
+bias. Calibration uses transparent bounded coordinate search and can converge
+to local minima or weakly identified parameter combinations; multiple starting
+points and holdout expiries remain necessary for serious empirical work.
 
 ### Fixed income
 
@@ -76,6 +81,13 @@ serial dependence or stressed scenarios.
 - CI builds Debug and Release configurations on Linux, macOS and Windows.
 - A separate Linux job runs address and undefined-behaviour sanitizers.
 - The project uses only the C++ standard library.
+
+## Version 4 calibration evidence
+
+The included calibration example reads a clearly labelled synthetic option chain,
+fits five Heston parameters and writes model-versus-market residuals. Synthetic
+data makes the workflow reproducible but is not evidence of live-market
+performance. See [Heston pricing and calibration](HESTON_CALIBRATION.md).
 
 ## Appropriate use
 
