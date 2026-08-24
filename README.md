@@ -12,6 +12,15 @@ numerical validation and cross-platform continuous integration.
 Version 4 adds semi-analytic Heston pricing, independent Monte Carlo validation,
 CSV option-chain ingestion, bounded model calibration and residual reporting.
 
+## Public portfolio context
+
+This repository is the **native C++ / numerical-finance** part of a broader public portfolio:
+
+- [Quant Risk Lab](https://github.com/afatania09/quant-risk-lab) — Python market, credit, liquidity, counterparty, stress-testing and export-credit risk analytics.
+- [UK Property Valuation](https://github.com/afatania09/uk-property-valuation) — transparent Python property-valuation calculations and valuation-method implementations.
+
+Together the projects demonstrate model implementation, numerical validation, risk analytics, software engineering and domain-specific financial modelling across C++ and Python.
+
 ## Implemented models
 
 | Module | Methods and outputs |
