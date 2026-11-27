@@ -8,6 +8,7 @@ option(QF_BUILD_BENCHMARKS "Build performance and convergence benchmarks" ON)
 find_package(Threads REQUIRED)
 
 add_library(quantfinance
+    src/finite_difference.cpp
     src/black_scholes.cpp
     src/binomial_tree.cpp
     src/trinomial_tree.cpp
@@ -54,6 +55,10 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING AND QF_BUILD_TESTS)
+    add_executable(finite_difference_tests tests/test_finite_difference.cpp)
+    target_link_libraries(finite_difference_tests PRIVATE QuantFinance::quantfinance)
+    add_test(NAME finite_difference_tests COMMAND finite_difference_tests)
+
     add_executable(quantfinance_tests tests/test_quant_finance.cpp)
     target_link_libraries(quantfinance_tests PRIVATE QuantFinance::quantfinance)
     add_test(NAME quantfinance_tests COMMAND quantfinance_tests)
