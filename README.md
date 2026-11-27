@@ -26,6 +26,7 @@ Together the projects demonstrate model implementation, numerical validation, ri
 | Module | Methods and outputs |
 |---|---|
 | Black–Scholes–Merton | European calls and puts with continuous dividends |
+| Finite-difference PDE | European Crank–Nicolson pricing with Rannacher startup (validation pending) |
 | Analytic Greeks | Delta, gamma, vega, theta and rho |
 | Cox–Ross–Rubinstein tree | European and American exercise |
 | Recombining trinomial tree | European and American exercise with three-state transitions |
@@ -142,7 +143,7 @@ pricing, yield recovery, curve interpolation and portfolio-risk invariants.
 
 ## Roadmap
 
-- Finite-difference PDE engine
+- Extend finite-difference PDE engine to American exercise and barrier contracts
 - Bootstrapped curves, floating-rate instruments and interest-rate swaps
 - Global/multi-start calibration and licensed market-data experiments
 - Python bindings for comparison with the native C++ engine
